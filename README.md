@@ -4,13 +4,13 @@
 # 🧺 SISTEM TRANSAKSI UMKM
 ## DATABASE LAUNDRY DF 2
 
-<p>
-  <strong>Perancangan dan Implementasi Basis Data Relasional Menggunakan MySQL</strong>
-</p>
+**Perancangan dan Implementasi Basis Data Relasional Menggunakan MySQL**
 
-<img src="https://img.shields.io/badge/Project-UAS%20SBD-blue?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
-<img src="https://img.shields.io/badge/SQL-DDL%20%7C%20DML%20%7C%20DQL-orange?style=for-the-badge" />
+<p>
+  <img src="https://img.shields.io/badge/PROJECT-UAS%20SBD-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/DATABASE-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/LANGUAGE-SQL-orange?style=for-the-badge" />
+</p>
 
 **STITEK Bontang | Teknik Informatika**
 
@@ -22,7 +22,7 @@
 
 **Database Laundry DF 2** merupakan proyek Ujian Akhir Semester (UAS) mata kuliah Sistem Basis Data yang berfokus pada perancangan dan implementasi basis data relasional untuk sistem transaksi usaha laundry.
 
-Proyek ini menggunakan studi kasus Laundry DF 2 dengan alur transaksi yang dimulai dari pencatatan data pelanggan, pembuatan nota, hingga pencatatan detail layanan yang digunakan.
+Proyek ini menggunakan studi kasus Laundry DF 2 dengan alur transaksi yang meliputi pencatatan data pelanggan, pembuatan nota, hingga pencatatan detail layanan yang digunakan.
 
 Database dirancang menggunakan MySQL agar data tersimpan secara terstruktur, memiliki hubungan antartabel, serta dapat diolah menjadi informasi melalui berbagai query SQL.
 
@@ -36,7 +36,7 @@ Database dirancang menggunakan MySQL agar data tersimpan secara terstruktur, mem
 
 ## 🛠️ Teknologi yang Digunakan
 
-| Teknologi | Fungsi |
+| Teknologi | Kegunaan |
 |---|---|
 | MySQL | Sistem manajemen basis data |
 | SQL | Bahasa untuk membuat, mengelola, dan mengambil data |
@@ -59,46 +59,20 @@ Database terdiri dari empat tabel utama:
 
 ### 🔗 Relasi Antar Tabel
 
-Hubungan antar tabel dirancang menggunakan relasi sebagai berikut:
+Hubungan antar tabel dirancang sebagai berikut:
 
 - Satu pelanggan dapat memiliki banyak nota.
 - Satu nota dapat memiliki beberapa detail layanan.
 - Satu layanan dapat digunakan pada banyak detail nota.
-- Tabel `detail_nota` menghubungkan tabel `nota` dan `layanan`.
+- Tabel `detail_nota` menjadi penghubung antara tabel `nota` dan `layanan`.
 
 ### Entity Relationship Diagram (ERD)
 
-```mermaid
-erDiagram
-    PELANGGAN ||--o{ NOTA : memiliki
-    NOTA ||--|{ DETAIL_NOTA : terdiri_dari
-    LAYANAN ||--o{ DETAIL_NOTA : digunakan
+ERD menggambarkan struktur tabel, atribut, Primary Key, Foreign Key, serta hubungan antarentitas dalam database Laundry DF 2.
 
-    PELANGGAN {
-        varchar id_pelanggan PK
-        varchar nama_pelanggan
-    }
+**Dokumentasi ERD:**
 
-    NOTA {
-        int no_nota PK
-        date tgl_selesai
-        varchar id_pelanggan FK
-        decimal total_harga
-    }
-
-    LAYANAN {
-        varchar id_layanan PK
-        varchar nama_layanan UK
-        decimal harga_satuan
-        varchar satuan
-    }
-
-    DETAIL_NOTA {
-        int no_nota PK, FK
-        varchar id_layanan PK, FK
-        decimal jumlah
-    }
-```
+📂 [Lihat ERD pada folder repository](https://github.com/divabakti06-dev/UAS_sbd/tree/main/erd)
 
 ## ⚙️ Fitur dan Implementasi SQL
 
@@ -107,6 +81,7 @@ erDiagram
 Digunakan untuk membuat database dan struktur tabel.
 
 Perintah yang diterapkan:
+
 - `CREATE DATABASE`
 - `CREATE TABLE`
 - `PRIMARY KEY`
@@ -116,7 +91,8 @@ Perintah yang diterapkan:
 
 Digunakan untuk memasukkan data ke dalam tabel menggunakan perintah `INSERT INTO`.
 
-Data yang dimasukkan meliputi:
+Data awal yang dimasukkan meliputi:
+
 - 14 data pelanggan.
 - 10 jenis layanan laundry.
 - 16 data nota transaksi.
@@ -124,7 +100,7 @@ Data yang dimasukkan meliputi:
 
 ### 3. Constraint dan Integritas Data
 
-Database menerapkan beberapa constraint untuk menjaga kualitas data:
+Database menerapkan beberapa constraint untuk menjaga kualitas dan konsistensi data.
 
 | Constraint | Fungsi |
 |---|---|
@@ -144,6 +120,7 @@ Terdapat VIEW bernama:
 `v_total_bayar_pelanggan`
 
 VIEW ini digunakan untuk menampilkan:
+
 - ID pelanggan.
 - Nama pelanggan.
 - Jumlah nota.
@@ -165,9 +142,10 @@ Proyek ini memiliki lima query untuk menghasilkan informasi transaksi.
 
 ### 6. Pengujian Integritas Data
 
-File SQL juga menyediakan contoh pengujian untuk memastikan constraint bekerja sesuai ketentuan.
+File SQL menyediakan contoh pengujian untuk memastikan constraint bekerja sesuai ketentuan.
 
 Pengujian meliputi:
+
 - Pelanggaran Foreign Key.
 - Penghapusan data yang masih memiliki relasi.
 - Pelanggaran CHECK pada jumlah layanan.
@@ -175,7 +153,7 @@ Pengujian meliputi:
 - Pelanggaran CHECK pada harga layanan.
 - Pelanggaran NOT NULL.
 
-Contoh pengujian tersebut sengaja ditulis sebagai komentar dalam file SQL agar dapat dijalankan secara manual saat proses demonstrasi.
+Contoh pengujian tersebut ditulis sebagai komentar dalam file SQL agar dapat dijalankan secara manual saat demonstrasi.
 
 ## 💻 Cara Menjalankan Database
 
@@ -189,33 +167,35 @@ Masuk ke MySQL menggunakan perintah:
 mysql -u root -p
 ```
 
-**2. Jalankan file SQL**
+**2. Buka folder SQL**
 
-Pastikan file `db_uas_202512014.sql` berada pada direktori aktif MySQL CMD, kemudian jalankan:
+📂 [Lihat file SQL pada repository](https://github.com/divabakti06-dev/UAS_sbd/tree/main/sql)
 
-```sql
-SOURCE db_uas_202512014.sql;
-```
+Unduh file SQL yang tersedia di folder tersebut.
 
-**3. Periksa database**
+**3. Import file SQL**
+
+Jalankan perintah `SOURCE` menggunakan nama file SQL yang diunduh dan lokasi penyimpanannya.
+
+**4. Periksa database**
 
 ```sql
 SHOW DATABASES;
 ```
 
-**4. Pilih database**
+**5. Pilih database**
 
 ```sql
 USE db_uas_laundry_df2;
 ```
 
-**5. Periksa tabel**
+**6. Periksa tabel**
 
 ```sql
 SHOW TABLES;
 ```
 
-**6. Tampilkan data**
+**7. Tampilkan data**
 
 Contoh untuk melihat data pelanggan:
 
@@ -223,15 +203,18 @@ Contoh untuk melihat data pelanggan:
 SELECT * FROM pelanggan;
 ```
 
-Database dan tabel siap digunakan untuk menjalankan query laporan yang tersedia di dalam file SQL.
+Database siap digunakan untuk menjalankan query laporan yang tersedia di dalam file SQL.
 
-> **Catatan:** File SQL membuat database dan tabel serta memasukkan data awal. Jika ingin mengulang implementasi dari awal, perhatikan komentar `DROP DATABASE IF EXISTS` di bagian awal file. Perintah tersebut menghapus database beserta seluruh isinya jika dijalankan.
+> **Catatan:** Perhatikan komentar `DROP DATABASE IF EXISTS` pada file SQL sebelum menjalankannya kembali. Perintah tersebut dapat menghapus database beserta seluruh isinya.
 
-## 📁 File Proyek
+## 📁 Dokumentasi Proyek
 
-| Nama File | Keterangan |
+Seluruh file pendukung proyek tersedia dalam repository:
+
+| Folder | Keterangan |
 |---|---|
-| `db_uas_202512014.sql` | File SQL utama yang berisi pembuatan database, tabel, data, VIEW, query laporan, dan pengujian integritas data |
+| `erd` | Dokumentasi Entity Relationship Diagram |
+| `sql` | File implementasi database dan query SQL |
 
 ## 👩‍💻 Identitas Pengembang
 
